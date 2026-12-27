@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOLK TUNE VIBES | Auto Uploader</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">FOLK TUNE <b>VIBES</b><small>DAILY YOUTUBE SCHEDULER</small></div><div id="connection" class="pill">Checking connection…</div></header>
+<main>
+<section class="intro"><p class="kicker">YOUR MUSIC. ON SCHEDULE.</p><h1>Daily uploads,<br><span>made simple.</span></h1><p>Add your song, thumbnail and YouTube details. The server uploads it as private and schedules it to become public at your chosen time.</p></section>
+<section class="panel">
+<div class="panel-head"><div><p class="kicker">UPLOAD QUEUE</p><h2>Add a song</h2></div><button id="connectBtn" class="outline">Connect YouTube</button></div>
+<form id="uploadForm">
+<div class="grid">
+<label>Song audio (MP3/WAV)<input type="file" name="audio" accept="audio/*" required></label>
+<label>Thumbnail (JPG/PNG)<input type="file" name="thumbnail" accept="image/jpeg,image/png" required></label>
+<label class="wide">Video title<input name="title" maxlength="100" placeholder="Enter song title" required></label>
+<label class="wide">Description + hashtags<textarea name="description" rows="4" placeholder="Add description and hashtags…"></textarea></label>
+<label>First public date<input type="date" name="startDate" required></label>
+<label>First public time<input type="time" name="startTime" value="08:00" required></label>
+<label>Gap between songs<select name="gapMinutes"><option value="1">1 minute</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="60">1 hour</option><option value="1440">1 day</option></select></label>
+<label>Visibility after schedule<select name="visibility"><option value="public">Public at scheduled time</option></select></label>
+</div>
+<p class="hint">Select one song at a time in this starter version. Each new upload is scheduled after the previous one using the selected interval.</p>
+<button class="primary" type="submit" id="submitBtn">Upload & schedule song</button>
+<p id="message" role="status"></p>
+</form>
+</section>
+<section class="panel queue"><div class="panel-head"><div><p class="kicker">ACTIVITY</p><h2>Recent uploads</h2></div><button id="refreshBtn" class="outline">Refresh</button></div><div id="jobs"><p class="muted">No uploads yet.</p></div></section>
+</main>
+<footer>Use only music and artwork you own or have permission to distribute. All times use India Standard Time (IST).</footer>
+<script src="app.js"></script>
+</body></html>
